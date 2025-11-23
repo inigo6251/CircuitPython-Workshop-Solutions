@@ -2,7 +2,7 @@
 This project  will initialize the display using displayio and draw a solid black
 background and display the Microchip "Meatball" logo
 """
-#import time
+import time
 import board
 import displayio
 import adafruit_imageload
@@ -89,8 +89,25 @@ display.root_group = group
 # Set sprite location
 if Debug:
     print("Set Sprite Initial Location")
-group.x = 150
-group.y = 70
 
+group.x = 0
+group.y = 0
+width = 50
+height = 50
+x_rate = 5
+y_rate = 5
+counter = 0
+clock_rate = 0.1
 while True:
+    counter += 1
+    group.x += x_rate
+    if group.x > (DISPLAY_WIDTH - width) or group.x < 0:
+        x_rate = -x_rate
+    
+    group.y += y_rate 
+    if group.y > (DISPLAY_HEIGHT - height) or group.y < 0:
+        y_rate = -y_rate
+    time.sleep(clock_rate)
+    if counter > 200:
+        break
     pass
